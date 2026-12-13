@@ -1,0 +1,40 @@
+=== 1. GoldbachSupport §6: N=62, K=4 exact 5-term audit ===
+  PH: orig=0.014406 | w_adv/orig=2.0 | tilde_Lam/orig=0.0 | w_del/orig=1.0
+  HP: orig=0.014406 | w_adv/orig=2.0 | tilde_Lam/orig=0.0 | w_del/orig=1.0
+  HH: orig=0.000066 | w_adv/orig=2.0 | tilde_Lam/orig=0.0 | w_del/orig=1.0
+  HG: orig=0.000894 | w_adv/orig=2.0 | tilde_Lam/orig=4.0 | w_del/orig=1.0
+  GH: orig=0.000894 | w_adv/orig=2.0 | tilde_Lam/orig=4.0 | w_del/orig=1.0
+  [PASS] N=62, K=4: w_adv scales all 5 terms by 2; tilde_Lam gives (0,0,0,4,4); w_del keeps all 8 composite terms exact.
+
+=== 2. GoldbachGeometry §6.3: K=101 sharp residue countermodel & symmetric w_adv ===
+  quadratic e(j^2/K): max|g|=1.0991, min(rho)=0.000000, max(rho)*K=1.4999, Re(eta*twist)=0.27488 >= 0.23515
+  Kloosterman e((j+j^-1)/K): max|g|=1.9192, min(rho)=0.000000, max(rho)*K=1.9371, Re(eta*twist)=0.49343 >= 0.23515
+  N=10000, K=41: symmetric w_adv (T_YJ + T_JY)(j/K) == 0 identically for all 41 frequencies.
+  [PASS] GoldbachGeometry §6.3 checks passed.
+
+=== 3. GoldbachSpectrum §2: Q > 2 X^2 compression & Gaussian witness ===
+  N=300: |A|=3, |B0|=3, |C|=3, true uvh=1.0
+    Q=2^10=  1024 (Q/N^2=0.011): tr=    80.405 | ratio= 80.4051
+    Q=2^12=  4096 (Q/N^2=0.046): tr=    -5.432 | ratio= -5.4318
+    Q=2^14= 16384 (Q/N^2=0.182): tr=     1.437 | ratio=  1.4369
+    Q=2^16= 65536 (Q/N^2=0.728): tr=     1.000 | ratio=  1.0000
+  N=600: |A|=7, |B0|=6, |C|=6, true uvh=18.0
+    Q=2^10=  1024 (Q/N^2=0.003): tr=  5680.251 | ratio=315.5695
+    Q=2^12=  4096 (Q/N^2=0.011): tr=    45.984 | ratio=  2.5546
+    Q=2^14= 16384 (Q/N^2=0.046): tr=  -110.514 | ratio= -6.1397
+    Q=2^18=262144 (Q/N^2=0.728): tr=    18.000 | ratio=  1.0000
+  Gaussian witness (N=600, Q=64): 90589=157*577 == 90653=269*337 (mod 64), gap=64.
+  [PASS] GoldbachSpectrum §2 checks passed.
+
+=== 4. GoldbachModels §6: Real-integer parity adversary w_adv (N=50000) ===
+  N=50000, M=250.63, K_prime=53, K2=32:
+    lambda_I:     true=1.07729 | adv=0.00000
+    E0_A_adv:     0.0 (strictly 0 because E0 is odd-Omega only!)
+    D(E0)_adv:    0.51026 (< 0.9394 upper-sieve budget)
+    U+D(F_empty): true=-0.11362 | adv=0.22552 (> 0.210 threshold)
+    T_mix:        true=1.02941 | adv=0.00000
+    T_K(Y,J)/JJ:  true=1.07729 | adv_YJ=0.00000, adv_JJ=0.00000
+    T(B_K,B_K):   true=1.13145 | adv=0.07827
+  [PASS] GoldbachModels §6 real-integer joint parity check passed.
+
+ALL_Q001_REFINEMENTS_PASS

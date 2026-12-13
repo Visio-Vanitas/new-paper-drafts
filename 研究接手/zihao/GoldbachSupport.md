@@ -243,6 +243,27 @@ $$
 
 反向交换两端即可。对剩余两长端，短余商未必为素，且两个长商都必须为真素。这段大筛不能直接给出那三项的主值。
 
+### 小弧精确二范数与有限反查
+
+令 $`\mathfrak M`$ 为 $`q\le L^A`$、半宽 $`L^A/N`$ 的普通主弧（$`A>0`$ 固定），$`\mathfrak m`$ 为补集。在端窗 $`E\in\{I,N-I\}`$ 上，对 $`B_K-P`$ 区分是否保留星号 $`(m,N)=1`$，有尖锐的二范数阶：
+
+```math
+\lVert(B_K-P)_E^*\rVert_2^2\asymp \frac{\alpha N}{K},\qquad
+\lVert 1_E(B_K-P)\rVert_2^2\asymp \frac{N}{K}.
+```
+
+上界由 $`0\le B_K-P\le 1`$ 降为一阶并用 $`\sum_{1<v\le\sqrt N,\,v\equiv1(K),\,(v,N)=1}1/v\ll \alpha L/K`$ 给出；下界只取 $`N^{1/10}<v<N^{1/5}`$ 的合格余商及真素 $`p\in E/v`$（此时 $`u(p,v)\gg 1`$ 且大素因子唯一）。由 Siegel–Walfisz 与 Plancherel，主弧能量为 $`O(N\log L/L^2)=o(N/L)`$，因此在星号下只要 $`\Delta=\alpha L/K\to0`$，就有
+
+```math
+\int_{\mathfrak m}\bigl\lvert\widehat{(B_K)_E^*}(\xi)\bigr\rvert^2\,d\xi
+=(1+o(1))\int_{\mathfrak m}\bigl\lvert\widehat{P_E^*}(\xi)\bigr\rvert^2\,d\xi
+\sim \frac{N}{3L}.
+```
+
+这说明 $`B_K`$ 虽把合数主项误差压至 $`O(\Delta+\Delta^2)`$，但在圆法小弧上仍继承与原素数指示 $`P`$ 完全相同的 $`\Theta(L/\mathfrak S)`$ 级 Cauchy–Schwarz 壁垒。同时，若去掉星号 $`(m,N)=1`$，取素数连乘 $`N=\prod_{p\le x}p`$ 与 $`K\asymp L/\sqrt{\log L}`$，则虽然 $`K/(\alpha L)\to\infty`$，无星号误差平方 $`N/K`$ 反而远大于 $`N/L`$，故无星号时小弧等价需改用 $`K/L\to\infty`$。
+
+**逐项改权的最小手算反查（$`N=62,\ K=4`$）。** 对星号中央窗 $`I=(20.67,41.33]`$（唯一中央双素 $`31+31`$ 被星号剔除），上述五个已算项 $`PH,HP,HH,HG,GH`$ 全部严格为正（$`PH`$ 仅 $`(23,39=3\cdot13)`$，$`HH`$ 为 $`(27=3\cdot9,35=7\cdot5)`$ 及互换，$`HG`$ 仅 $`(35=7\cdot5,27=27\cdot1)`$）。若施以成对奇偶权 $`w_{\mathrm{adv}}(m,n)=1-\lambda(m)\lambda(n)`$，五项全部精确乘 $`2`$；若施以双侧替换 $`\widetilde\Lambda(d)=(1+\lambda(N-d))\Lambda(d)`$，五项乘数依次为 $`0,0,0,4,4`$——两者均不逐项精确保留五项（虽然在 $`\Delta=o(1)`$ 下差均为 $`o(1)`$）。相比之下，仅删双素行的成对权 $`w_{\mathrm{del}}=1-P(m)P(n)`$ 使全部八个合数项逐字不变，同时将特征矩阵 $`C_{\chi\psi}=T^*(B_\chi,B_\psi)`$ 平移 $`-\lambda_I^*\mathbf1\mathbf1^\top`$（见 [复算脚本](../复算/zihao_q001/verify_q001_refinements.py)）。
+
 ## 7　给二择选出的周期标签计费
 
 设 $q$ 为固定正整数，记

@@ -338,6 +338,43 @@ $$
 $$
 取 $X=\sqrt N$，均方为 $N^{-1/2+o(1)}$，只适用于已经扣掉 (13) 的两项之后。**所有频率的双素贡献都等于同一个未知的 $\lambda_I$**。剔除零频不能消去它。
 
+### 6.3　精确移相、跨模平方和与扭曲分类
+
+记 $`E\in\{I,I'\}`$，$`I'=N-I`$，$`E_v=\{p:vp\in E,\ (vp)^\sigma<v<(vp)^{R\sigma}\}`$，$`\mathcal I=\{\text{素数 }v:(N/3)^\sigma\le v\le D\}`$。令 $`F^{\mathrm{sh}}_{j,E}(x)=1_E(x)F(x)e(j(P^+(x)-x)/K)`$（域外取零），则
+
+```math
+\widehat F^{\mathrm{sh}}_{j,E}(\xi)
+=\widehat{1_E P}(\xi)+\epsilon_F
+ \sum_{v\in\mathcal I}\widehat{1_{E_v}P}\!\left(v\xi-\frac{(v-1)j}{K}\right),\qquad
+\mathcal T_{F,G}\!\left(\frac{j}{K}\right)
+=\frac1M\int_0^1 \widehat F^{\mathrm{sh}}_{j,I}(\xi)\widehat G^{\mathrm{sh}}_{j,I'}(\xi)e(-N\xi)\,d\xi .
+```
+
+对固定 $`A>0`$ 的普通主弧 $`\mathfrak M`$（$`q\le L^A`$，半宽 $`L^A/N`$）及其补集小弧 $`\mathfrak m`$，当 $`j\ne0`$ 时第 $`v>1`$ 列的移位有理中心具有既约分母 $`qK`$，不会与通常小分母主弧重合；对全部 $`j\bmod K`$ 一致有
+
+```math
+\int_{\mathfrak m}\bigl\lvert\widehat F^{\mathrm{sh}}_{j,E}(\xi)\bigr\rvert^2\,d\xi
+=(1+\log R+o(1))\frac{N}{3L}.
+```
+
+除以 $`M`$ 后，纯 Cauchy–Schwarz 小弧范数上盖仍停在 $`\Theta(L/\mathfrak S)`$，无法仅凭小弧绝对值能量压过主项。
+
+**跨模平方和加强。** 将 (12) 推广到全部素模 $`K\in(D,2D],\ K\nmid N`$ 的并集：在有效行上允许附加任意一致有界复权 $`\lvert w(m,n)\rvert\le C`$（跨模共享同一行权），记 $`T_\theta^w`$ 为加权读数、$`p_w`$ 为加权双素质量、$`\mathcal R^w`$ 为只含异短标签 $`v\ne w'`$ 的余项。令 $`\mathcal F`$ 为所有上述素模 $`K`$ 的非零既约分数 $`j/K`$ 的任意子集（可另加一次 $`0`$），则
+
+```math
+\sum_{\theta\in\mathcal F}\lvert\mathcal R^w(\theta)\rvert^2\ll_C 1,\qquad
+\left\lvert\sum_{\theta\in\mathcal F}c_\theta(T_\theta^w-p_w)\right\rvert
+\ll_C \lVert c\rVert_2+\frac{L^3}{V}\lVert c\rVert_1 .
+```
+
+证明只需对固定异标签 $`v\ne w'`$ 的两线性式 $`p_1=a+w't,\ p_2=b_0-vt`$ 构造非负 Selberg 平方上筛，并在筛素集合中**整段排除** $`(D,2D]`$（其倒数和为 $`O(1/\log D)`$，局部积仅乘 $`O(1)`$ 常数）；于是异频差的既约分母 $`d_0\le 4D^2`$ 的全部素因子落入被排除区间，与 $`w'-v`$ 及平方权展开的全部模数 $`l\le X^{1/50}`$ 均互素，非对角几何和总费 $`O(D^2 X^{1/50+o(1)}\lVert c\rVert_1^2)\le X^{1/50+o(1)}\lVert c\rVert_2^2`$，对偶化即得上式。特别地，若在每个 $`K`$ 上仅取 $`1/K`$ 作 $`J_0`$ 只素模的等权平均，误差为 $`O_C(J_0^{-1/2})`$。
+
+**频率扭曲的边界。** 对单模线性组合 $`\sum_{j\bmod K} c_j \mathcal T_{F,G}(j/K)`$：
+
+1. **零和扭曲**（如所有非主乘法特征的 Gauss 权）精确消去常数 $`\lambda_I`$，在真素对与“仅删去全部双素行”的对照权上代数相等。
+2. **和为一且 $`\lVert c\rVert_2\to0`$**（如非零二次剩余/非剩余均匀平均，以及上述跨模等权平均）由 (12) 与跨模界给出 $`p_w+O_C(\lVert c\rVert_2)`$；但在成对奇偶权 $`w_{\mathrm{adv}}(m,n)=1-\lambda(m)\lambda(n)`$ 下，对称组合 $`\mathcal T_{Y,J}^{\mathrm{adv}}(\theta)+\mathcal T_{J,Y}^{\mathrm{adv}}(\theta)`$ 在所有实频 $`\theta`$ 上恒为零（仅余半素混合项，换端变号而相位不变）。
+3. **$`\sqrt K`$ 归一的二次相位与 Kloosterman 相位**（$`a_j=e(j^2/K)`$ 或 $`e((j+\bar j)/K)`$）单位化后有 $`\lVert c\rVert_2\to 1`$，超出小范数范围。令 $`g(r)=K^{-1/2}\sum_{j\ne0}a_j e(jr/K)`$，有 $`\sum_r g=0,\ K^{-1}\sum_r\lvert g\rvert^2=1-1/K,\ \lvert g\rvert\le2`$；选取单位复数 $`\eta`$ 使 $`\Re(\eta g)`$ 均方至少一半，在 $`\lambda_I=0`$ 的无双素剩余类分布中置 $`\rho(0)=0,\ \rho(r)=[1+\Re(\eta g(r))/2]/K`$（$`r\ne0`$），则 $`0\le\rho(r)\le 2/K`$ 满足 (12) 及逐类上盖，却使该实方向扭曲值至少为 $`1/4-O(1/K)`$。因此单靠 (12) 与逐类上盖不足以推出这两类扭曲趋零（$`K=101`$ 复算见 [复算脚本](../复算/zihao_q001/verify_q001_refinements.py)）。
+
 ## 7　同余抽样可以保留哪些信息
 
 ### 7.1　有限个总和

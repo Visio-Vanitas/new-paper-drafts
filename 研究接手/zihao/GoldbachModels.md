@@ -359,6 +359,13 @@ print(a, b, delta(W,W))
 
 输出的两项系数为 $-22199/2209000$ 和 $6021/276125$，双端读数的增量为 $1/1000$。
 
+**实整数对上的联合奇偶对照。** [筛法篇末尾](GoldbachSieve.md)在抽象形状乘积表上检验了因子 $`1-(-1)^{i+j}`$。若直接将其落到真实整数对 $`m+n=N`$ 上，取成对非负权 $`w_{\mathrm{adv}}(m,n)=1-\lambda(m)\lambda(n)=2\cdot 1_{\{\Omega(m)+\Omega(n)\text{ 奇}\}}`$（其中 $`\lambda(x)=(-1)^{\Omega(x)}`$ 按重数计），则该单一实整数对照同时满足四篇检验：
+
+- 在[中央窗](GoldbachCentral.md)中，因无见证层 $`E_0`$ 仅支撑在奇因子数 $`\{3,5,7,9,11,13\}`$ 上，故素数反射项 $`E_{0,A}^{\mathrm{adv}}`$ 精确为零，$`D^{\mathrm{adv}}(E_0)`$ 远低于 $`K=3.3408`$ 上筛预算 $`0.9394`$（$`N=50000`$ 时为 $`0.510`$），同时 $`\lambda_I^{\mathrm{adv}}=0`$ 且 $`U^{\mathrm{adv}}+D^{\mathrm{adv}}(F_\emptyset)`$ 越过 $`0.210`$ 门槛（$`N=50000`$ 为 $`0.226`$，$`N=200000`$ 为 $`0.261`$）。此外单形积分显示 $`W=W^+-W^-`$ 的 $`\Omega\ge4`$ 正负层各自量级均远大于净中心 $`0.318`$（主项偶层约 $`5.23`$、奇层约 $`4.60`$），故 $`W`$ 内部不可丢弃外层 $`\mu(v)`$ 抵消。
+- 在[窄窗](GoldbachNarrow.md)、[反射几何 §6](GoldbachGeometry.md)与[余商卷积 §6](GoldbachSupport.md)中，同一 $`w_{\mathrm{adv}}`$ 同时令 $`T_{\mathrm{mix}}^{\mathrm{adv}}=0`$、$`T_K^{\mathrm{adv}}(Y,J)=T_K^{\mathrm{adv}}(J,J)=0`$ 以及 $`T^{\mathrm{adv}}(B_K,B_K)=O(\Delta)=o(1)`$。
+
+上述全部有限验证均由零依赖标准库脚本 [verify_q001_refinements.py](../复算/zihao_q001/verify_q001_refinements.py) 一键复算（运行记录见 [verified.txt](../复算/zihao_q001/verified.txt)）。
+
 三个继续推进的具体问题如下。
 
 1. 在同一 $N$ 上，能否证明某个 $R$ 的 $T(Y_R,J_R)>0$？它等于双素质量减双半素质量。若只能得到 $T(Y_R,Y_R)$ 的下界，就要把同一个窗内的真实双半素上界一并证明。
